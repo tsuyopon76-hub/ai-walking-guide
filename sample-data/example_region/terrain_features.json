@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "example-terrain-001",
+    "name": "ミズナラ谷戸",
+    "latitude": 35.0058,
+    "longitude": 139.0035,
+    "category": "谷戸・地形",
+    "summary": "架空の台地と谷底の境目を表す地形サンプルです。",
+    "historical_facts": [],
+    "terrain_facts": ["台地から谷底へ水が集まるという架空の地形モデルです。", "斜面林と細い水路が並ぶ設定です。"],
+    "place_name_facts": [],
+    "visible_clues": ["斜面林の連続", "道の高さの変化", "水が集まりそうな低地"],
+    "theme_tags": ["谷戸と坂", "台地と崖線"],
+    "story_role": "高低差を見下ろす",
+    "verification_status": "unverified",
+    "source_type": "fictional_sample",
+    "source_title": "Fictional sample data",
+    "source_url": "https://example.com/",
+    "source_ids": ["sample-source-001"]
+  }
+]

@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "example-road-001",
+    "name": "霞台の旧道候補",
+    "latitude": 35.0044,
+    "longitude": 139.0017,
+    "category": "旧道・古道",
+    "status": "old_road_candidate",
+    "summary": "架空の集落を谷沿いにつないでいたという設定の旧道候補です。",
+    "historical_facts": ["この公開サンプルでは、谷沿いの集落を結んだ架空の旧道候補として設定しています。"],
+    "terrain_facts": ["谷の縁を通るという架空の線形です。"],
+    "place_name_facts": [],
+    "visible_clues": ["道幅の変化", "古い擁壁や分岐"],
+    "theme_tags": ["旧道と石造物", "寺社と旧集落"],
+    "story_role": "古い道の線形をたどる",
+    "verification_status": "unverified",
+    "source_type": "fictional_sample",
+    "source_title": "Fictional sample data",
+    "source_url": "https://example.com/",
+    "source_ids": ["sample-source-001"]
+  }
+]

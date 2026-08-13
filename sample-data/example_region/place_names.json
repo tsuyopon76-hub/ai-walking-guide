@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "example-name-001",
+    "name": "霞台",
+    "verification_status": "unverified",
+    "facts": ["この地名は公開デモ用に作った架空の名前です。"],
+    "theories": ["台地の縁から谷を見渡すという設定です。"],
+    "source_title": "Fictional sample data",
+    "source_url": "https://example.com/",
+    "source_ids": ["sample-source-001"]
+  }
+]
