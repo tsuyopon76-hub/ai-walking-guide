@@ -1,0 +1,8 @@
+[
+  {
+    "id": "example_region",
+    "name": "Example Region",
+    "bbox": [35.0000, 139.0000, 35.0100, 139.0100],
+    "data_dir": "example_region"
+  }
+]

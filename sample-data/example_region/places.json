@@ -1,0 +1,19 @@
+[
+  {
+    "id": "example-place-001",
+    "name": "Example Landmark",
+    "latitude": 35.005,
+    "longitude": 139.005,
+    "category": "街歩きスポット",
+    "summary": "Fictional sample record for demonstrating the local-source schema.",
+    "historical_facts": ["Sample fact; verify independently before use."],
+    "terrain_facts": [],
+    "place_name_facts": [],
+    "visible_clues": ["Example sign"],
+    "verification_status": "unverified",
+    "source_type": "sample",
+    "source_title": "Sample data",
+    "source_url": "https://example.com/",
+    "source_ids": ["sample-source-001"]
+  }
+]

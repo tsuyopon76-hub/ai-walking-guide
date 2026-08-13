@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; color: #222; }
+    button { border: 1px solid #777; border-radius: 6px; background: #fff; padding: 0.55rem 0.75rem; cursor: pointer; }
+    button:hover { background: #f2f2f2; }
+    #status { margin-top: 0.45rem; font-size: 0.85rem; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <button id="locate" type="button">ブラウザで現在地を取得</button>
+  <div id="status">ボタンを押すと位置情報の許可を求めます。</div>
+  <script>
+    const statusElement = document.getElementById("status");
+    const button = document.getElementById("locate");
+
+    function setFrameHeight() {
+      window.parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:setFrameHeight",
+        height: document.body.scrollHeight + 8
+      }, "*");
+    }
+
+    function sendValue(value) {
+      window.parent.postMessage({
+        isStreamlitMessage: true,
+        type: "streamlit:setComponentValue",
+        value: value
+      }, "*");
+    }
+
+    function requestLocation() {
+      if (!navigator.geolocation) {
+        const value = {status: "error", code: "unsupported", message: "このブラウザはGeolocation APIに対応していません。"};
+        statusElement.textContent = value.message;
+        sendValue(value);
+        setFrameHeight();
+        return;
+      }
+      statusElement.textContent = "現在地を取得しています…";
+      button.disabled = true;
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const value = {
+            status: "success",
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            accuracy_m: position.coords.accuracy,
+            timestamp: position.timestamp,
+            acquisition_method: "ブラウザGeolocation API"
+          };
+          statusElement.textContent = `取得しました（精度 約${Math.round(value.accuracy_m)}m）。`;
+          button.disabled = false;
+          sendValue(value);
+          setFrameHeight();
+        },
+        (error) => {
+          const value = {
+            status: "error",
+            code: error.code,
+            message: error.message || "位置情報を取得できませんでした。"
+          };
+          statusElement.textContent = `${value.message} 住所入力または座標入力を使ってください。`;
+          button.disabled = false;
+          sendValue(value);
+          setFrameHeight();
+        },
+        {enableHighAccuracy: true, timeout: 15000, maximumAge: 60000}
+      );
+    }
+
+    button.addEventListener("click", requestLocation);
+    window.addEventListener("message", (event) => {
+      if (!event.data || event.data.type !== "streamlit:render") return;
+      setFrameHeight();
+    });
+    window.parent.postMessage({isStreamlitMessage: true, type: "streamlit:componentReady", apiVersion: 1}, "*");
+    setFrameHeight();
+  </script>
+</body>
+</html>
